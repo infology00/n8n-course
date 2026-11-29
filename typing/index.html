@@ -1,0 +1,879 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Typing Master Pro</title>
+<style>
+*{box-sizing:border-box}
+:root{
+ --bg:#080e1a;
+ --panel:#111b2c;
+ --border:#26354b;
+ --blue:#38bdf8;
+ --green:#34d399;
+ --red:#fb7185;
+ --muted:#94a3b8;
+}
+body{
+ margin:0;
+ background:var(--bg);
+ color:#f1f5f9;
+ font-family:Segoe UI,Arial,sans-serif;
+}
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:20px 4%;
+ border-bottom:1px solid var(--border);
+}
+h1{font-size:24px;margin:0}
+h1 span{color:var(--blue)}
+small{color:var(--muted)}
+.container{max-width:1400px;margin:auto;padding:22px}
+.panel{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:20px;
+ margin-bottom:16px;
+}
+.controls{
+ display:flex;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+select,button{
+ background:#1e293b;
+ color:white;
+ border:1px solid #334155;
+ padding:12px 18px;
+ border-radius:9px;
+ font-size:14px;
+ cursor:pointer;
+}
+button:hover{filter:brightness(1.2)}
+.primary{background:#0284c7;border-color:#0284c7}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(6,1fr);
+ gap:12px;
+ margin-bottom:16px;
+}
+.stat{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:16px;
+ text-align:center;
+}
+.stat strong{
+ display:block;
+ font-size:30px;
+ color:var(--blue);
+ margin-bottom:5px;
+}
+.stat span{font-size:12px;color:var(--muted)}
+#passage{
+ font-family:Consolas,monospace;
+ font-size:clamp(20px,3vw,32px);
+ line-height:1.8;
+ letter-spacing:2px;
+ height:125px;
+ overflow:hidden;
+ overflow-wrap:anywhere;
+ color:#64748b;
+}
+.correct{color:var(--green)}
+.incorrect{color:var(--red);background:#fb718522}
+.current{
+ color:white;
+ background:#0369a1;
+ border-radius:4px;
+ box-shadow:0 0 15px #38bdf855;
+}
+.progress{
+ height:6px;
+ background:#26354b;
+ border-radius:8px;
+ overflow:hidden;
+ margin-top:14px;
+}
+#progressBar{
+ height:100%;
+ width:0%;
+ background:var(--blue);
+ transition:width .2s;
+}
+.guide{
+ text-align:center;
+ padding:14px;
+ margin-bottom:12px;
+ background:#0b1424;
+ border-radius:10px;
+}
+#nextKey{
+ font-size:28px;
+ color:var(--blue);
+ font-weight:bold;
+}
+#fingerGuide{font-size:17px;margin-top:5px}
+#direction{color:#94a3b8;font-size:14px;margin-top:5px}
+.keyboard{
+ max-width:1000px;
+ margin:auto;
+ user-select:none;
+}
+.keyrow{
+ display:flex;
+ justify-content:center;
+ gap:6px;
+ margin-bottom:6px;
+}
+.key{
+ width:6.3%;
+ height:54px;
+ border:1px solid #475569;
+ border-bottom:4px solid #334155;
+ background:#1e293b;
+ border-radius:8px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+ font-size:19px;
+ font-weight:600;
+ transition:all .12s;
+ position:relative;
+}
+.key small{font-size:9px;margin-top:2px}
+.key.home:after{
+ content:"";
+ position:absolute;
+ bottom:6px;
+ width:12px;
+ height:2px;
+ background:white;
+ border-radius:4px;
+}
+.key.target{
+ color:#fff;
+ background:#0369a1!important;
+ border-color:#7dd3fc;
+ box-shadow:0 0 20px #38bdf888;
+ transform:translateY(-3px);
+}
+.key.pressed{
+ background:#059669!important;
+ transform:translateY(2px);
+}
+.key.wrong{
+ background:#be123c!important;
+}
+.space{width:45%}
+.wide{width:10%}
+.hands{
+ display:block;
+ width:100%;
+ max-width:1000px;
+ margin:0 auto;
+}
+.handFinger{
+ transition:transform .25s ease;
+}
+.handFinger.active rect{
+ stroke:#fff;
+ stroke-width:3;
+}
+.handFinger.active{
+ filter:drop-shadow(0 0 9px #38bdf8);
+}
+.legend{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:16px;
+ font-size:12px;
+ color:var(--muted);
+}
+.dot{
+ display:inline-block;
+ width:10px;height:10px;
+ border-radius:50%;
+ margin-right:5px;
+}
+#status{text-align:center;color:var(--green);margin:10px}
+#history{font-size:14px;color:var(--muted)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #26354b}
+th{color:#e2e8f0}
+#capture{
+ position:fixed;
+ opacity:0;
+ pointer-events:none;
+ width:1px;height:1px;
+}
+@media(max-width:700px){
+ .stats{grid-template-columns:repeat(3,1fr)}
+ .container{padding:10px}
+ .key{height:40px;font-size:13px}
+ .keyrow{gap:3px}
+ .panel{padding:12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <h1>TYPING <span>MASTER PRO</span></h1>
+  <small>Personal Touch Typing Academy</small>
+ </div>
+ <small>OFFLINE EDITION</small>
+</header>
+
+<div class="container">
+
+<div class="panel controls">
+ <select id="level">
+  <option value="0">Level 1 — Home Row</option>
+  <option value="1">Level 2 — Small Words</option>
+  <option value="2">Level 3 — Large Words</option>
+  <option value="3">Level 4 — Sentences</option>
+  <option value="4">Level 5 — Paragraphs</option>
+ </select>
+
+ <select id="duration">
+  <option value="30">30 Seconds</option>
+  <option value="60" selected>1 Minute</option>
+  <option value="180">3 Minutes</option>
+  <option value="300">5 Minutes</option>
+ </select>
+
+ <button class="primary" id="startBtn">Start Practice</button>
+ <button id="resetBtn">Restart</button>
+ <button id="soundBtn">Sound: ON</button>
+ <button id="fullBtn">Full Screen</button>
+</div>
+
+<div class="stats">
+ <div class="stat"><strong id="timer">60</strong><span>SECONDS LEFT</span></div>
+ <div class="stat"><strong id="wpm">0</strong><span>WORDS / MIN</span></div>
+ <div class="stat"><strong id="accuracy">100%</strong><span>ACCURACY</span></div>
+ <div class="stat"><strong id="mistakes">0</strong><span>MISTAKES</span></div>
+ <div class="stat"><strong id="score">0</strong><span>SCORE</span></div>
+ <div class="stat"><strong id="best">0</strong><span>BEST WPM</span></div>
+</div>
+
+<div class="panel">
+ <small>TYPE THE TEXT BELOW</small>
+ <div id="passage"></div>
+ <div class="progress"><div id="progressBar"></div></div>
+ <div id="status">Press Start Practice to begin.</div>
+</div>
+
+<div class="panel">
+ <div class="guide">
+  <small>NEXT KEY</small>
+  <div id="nextKey">F</div>
+  <div id="fingerGuide">Left Index Finger</div>
+  <div id="direction">Place your fingers on the home row.</div>
+ </div>
+
+ <div class="keyboard" id="keyboard"></div>
+
+ <svg class="hands" id="hands"
+      viewBox="0 0 1000 315"
+      xmlns="http://www.w3.org/2000/svg">
+  <defs>
+   <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f8d4b5"/>
+    <stop offset="100%" stop-color="#bd8766"/>
+   </linearGradient>
+   <linearGradient id="nail" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#fff0e4"/>
+    <stop offset="100%" stop-color="#e5b69e"/>
+   </linearGradient>
+  </defs>
+  <g id="handDrawing"></g>
+ </svg>
+
+ <div class="legend">
+  <span><i class="dot" style="background:#f472b6"></i>Pinky</span>
+  <span><i class="dot" style="background:#a78bfa"></i>Ring</span>
+  <span><i class="dot" style="background:#60a5fa"></i>Middle</span>
+  <span><i class="dot" style="background:#34d399"></i>Index</span>
+  <span><i class="dot" style="background:#fbbf24"></i>Thumb</span>
+ </div>
+</div>
+
+<div class="panel">
+ <h3>Finger Placement Instructions</h3>
+ <p>Left hand: A, S, D, F — Right hand: J, K, L, ;</p>
+ <small>Keep both thumbs near the spacebar. After pressing a key, return your finger to its home position. Do not look at your physical keyboard.</small>
+</div>
+
+<div class="panel">
+ <h3>Practice History</h3>
+ <div id="history"></div>
+ <button id="clearBtn" style="margin-top:15px">Clear History</button>
+</div>
+
+</div>
+
+<input id="capture" autocomplete="off"
+ autocorrect="off" autocapitalize="off" spellcheck="false">
+
+<script>
+const $ = id => document.getElementById(id);
+
+const colors = {
+ pinky:'#f472b6',
+ ring:'#a78bfa',
+ middle:'#60a5fa',
+ index:'#34d399',
+ thumb:'#fbbf24'
+};
+
+const fingers = [
+ {id:'LP',name:'Left Pinky',type:'pinky',keys:'1qaz',home:'a'},
+ {id:'LR',name:'Left Ring',type:'ring',keys:'2wsx',home:'s'},
+ {id:'LM',name:'Left Middle',type:'middle',keys:'3edc',home:'d'},
+ {id:'LI',name:'Left Index',type:'index',keys:'45rtfgvb',home:'f'},
+ {id:'RI',name:'Right Index',type:'index',keys:'67yuhjnm',home:'j'},
+ {id:'RM',name:'Right Middle',type:'middle',keys:'8ik,',home:'k'},
+ {id:'RR',name:'Right Ring',type:'ring',keys:'9ol.',home:'l'},
+ {id:'RP',name:'Right Pinky',type:'pinky',keys:"0p;/-=[]'\\",home:';'},
+ {id:'LT',name:'Left Thumb',type:'thumb',keys:' ',home:' '},
+ {id:'RT',name:'Right Thumb',type:'thumb',keys:'',home:' '}
+];
+
+const lessons = [
+ [
+  'asdf jkl; asdf jkl;',
+  'fff jjj ddd kkk sss lll aaa ;;;',
+  'fj fj dk dk sl sl a; a;',
+  'sad lad fall ask flask dad',
+  'asdf fdsa jkl; ;lkj'
+ ],
+ [
+  'cat dog sun pen cup hat bat map',
+  'red blue green sky rain wind',
+  'run walk jump play read write',
+  'book desk chair door room home',
+  'good food cool moon star fish',
+  'time work love life hope calm'
+ ],
+ [
+  'computer keyboard practice development',
+  'automation technology information',
+  'beautiful wonderful successful',
+  'professional communication performance',
+  'management application programming',
+  'international organization improvement'
+ ],
+ [
+  'practice makes perfect.',
+  'i am learning to type without looking.',
+  'the quick brown fox jumps over the lazy dog.',
+  'every day i improve my typing speed.',
+  'good habits lead to better results.',
+  'keep your fingers on the home row.',
+  'accuracy is more important than speed.'
+ ],
+ [
+  'learning to type is an important skill. regular practice helps you improve your speed and accuracy. keep your hands relaxed and focus on each letter.',
+  'technology makes our lives easier. computers help us communicate with people around the world. learning new skills can create better opportunities.',
+  'success comes from consistent effort. do not worry about making mistakes. focus on improvement and practice a little every day.'
+ ]
+];
+
+let passage = '';
+let position = 0;
+let correct = 0;
+let errors = 0;
+let attempts = 0;
+let marks = [];
+let running = false;
+let interval = null;
+let started = 0;
+let totalTime = 60;
+let sound = true;
+let audio = null;
+let keyElements = {};
+let history = [];
+
+try{
+ history = JSON.parse(localStorage.getItem('typingHistory') || '[]');
+ if(!Array.isArray(history)) history=[];
+}catch(e){history=[]}
+
+function getFinger(key){
+ return fingers.find(f=>f.keys.includes(key.toLowerCase()));
+}
+
+function makeKeyboard(){
+ const rows=[
+  '1234567890-=',
+  'qwertyuiop[]',
+  "asdfghjkl;'",
+  'zxcvbnm,./'
+ ];
+ $('keyboard').innerHTML='';
+ rows.forEach((letters,rowIndex)=>{
+  const row=document.createElement('div');
+  row.className='keyrow';
+
+  if(rowIndex===3){
+   const shift=document.createElement('div');
+   shift.className='key wide';
+   shift.textContent='Shift';
+   row.appendChild(shift);
+  }
+
+  [...letters].forEach(letter=>{
+   const key=document.createElement('div');
+   key.className='key';
+   const f=getFinger(letter);
+   key.textContent=letter.toUpperCase();
+   if(f){
+    key.style.borderBottomColor=colors[f.type];
+    const label=document.createElement('small');
+    label.textContent=f.id;
+    key.appendChild(label);
+   }
+   if(letter==='f'||letter==='j')key.classList.add('home');
+   keyElements[letter]=key;
+   row.appendChild(key);
+  });
+
+  $('keyboard').appendChild(row);
+ });
+
+ const row=document.createElement('div');
+ row.className='keyrow';
+ const space=document.createElement('div');
+ space.className='key space';
+ space.textContent='SPACE';
+ space.style.borderBottomColor=colors.thumb;
+ keyElements[' ']=space;
+ row.appendChild(space);
+ $('keyboard').appendChild(row);
+}
+
+function drawHands(){
+ const ns='http://www.w3.org/2000/svg';
+ const root=$('handDrawing');
+ root.innerHTML='';
+
+ function shape(tag,attrs,parent=root){
+  const el=document.createElementNS(ns,tag);
+  Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
+  parent.appendChild(el);
+  return el;
+ }
+
+ function label(x,y,value,parent=root){
+  const t=shape('text',{
+   x,y,fill:'#e2e8f0',
+   'font-size':13,
+   'text-anchor':'middle',
+   'font-family':'Segoe UI'
+  },parent);
+  t.textContent=value;
+ }
+
+ // Left and right palms with wrist contours.
+ shape('path',{
+  d:'M170 135 Q155 180 185 231 L205 280 L320 280 L343 228 Q368 185 343 135 Z',
+  fill:'url(#skin)',stroke:'#9e7057','stroke-width':2
+ });
+
+ shape('path',{
+  d:'M657 135 Q632 185 657 228 L680 280 L795 280 L815 231 Q845 180 830 135 Z',
+  fill:'url(#skin)',stroke:'#9e7057','stroke-width':2
+ });
+
+ const specs=[
+  ['LP',150,80,37,100,-9,'A'],
+  ['LR',195,42,39,138,-4,'S'],
+  ['LM',240,22,42,158,0,'D'],
+  ['LI',290,42,42,138,5,'F'],
+  ['RI',668,42,42,138,-5,'J'],
+  ['RM',718,22,42,158,0,'K'],
+  ['RR',766,42,39,138,4,'L'],
+  ['RP',813,80,37,100,9,';'],
+  ['LT',345,150,42,96,-43,'SPACE'],
+  ['RT',613,150,42,96,43,'SPACE']
+ ];
+
+ specs.forEach(([id,x,y,w,h,angle,home])=>{
+  const f=fingers.find(item=>item.id===id);
+  const group=shape('g',{id:'finger-'+id,class:'handFinger'});
+  const inner=shape('g',{
+   transform:`rotate(${angle} ${x+w/2} ${y+h})`
+  },group);
+
+  shape('rect',{
+   x,y,width:w,height:h,rx:w/2,
+   fill:'url(#skin)',stroke:colors[f.type],'stroke-width':2
+  },inner);
+
+  shape('rect',{
+   x:x+7,y:y+7,width:w-14,height:29,rx:10,
+   fill:'url(#nail)',stroke:'#c99a80','stroke-width':1
+  },inner);
+
+  [0.48,0.72].forEach(p=>{
+   shape('path',{
+    d:`M${x+7} ${y+h*p} Q${x+w/2} ${y+h*p+5} ${x+w-7} ${y+h*p}`,
+    stroke:'#a87559',fill:'none',opacity:.65
+   },inner);
+  });
+
+  shape('circle',{
+   cx:x+w/2,cy:y+48,r:12,
+   fill:colors[f.type]
+  },inner);
+
+  const t=shape('text',{
+   x:x+w/2,y:y+52,
+   'text-anchor':'middle',
+   'font-size':home==='SPACE'?7:12,
+   'font-weight':'bold',fill:'#07111f'
+  },inner);
+  t.textContent=home;
+ });
+
+ // Palm creases.
+ ['M200 188 Q255 150 311 184',
+  'M205 205 Q263 230 304 192',
+  'M689 184 Q745 150 800 188',
+  'M696 192 Q737 230 795 205'
+ ].forEach(d=>shape('path',{
+  d,fill:'none',stroke:'#9e7057',
+  'stroke-width':2,opacity:.65
+ }));
+
+ label(260,305,'LEFT HAND');
+ label(740,305,'RIGHT HAND');
+}
+
+function generatePassage(){
+ const list=lessons[Number($('level').value)];
+ let output=[];
+ for(let i=0;i<25;i++){
+  output.push(list[Math.floor(Math.random()*list.length)]);
+ }
+ return output.join(' ');
+}
+
+function renderPassage(){
+ const el=$('passage');
+ el.innerHTML='';
+ const start=Math.max(0,position-30);
+ const end=Math.min(passage.length,position+160);
+
+ for(let i=start;i<end;i++){
+  const span=document.createElement('span');
+  span.textContent=passage[i];
+  if(i<position){
+   span.className=marks[i]?'correct':'incorrect';
+  }
+  if(i===position)span.className='current';
+  el.appendChild(span);
+ }
+ $('progressBar').style.width=
+  (position/Math.max(1,passage.length)*100)+'%';
+}
+
+function updateGuide(){
+ document.querySelectorAll('.key.target')
+  .forEach(k=>k.classList.remove('target'));
+
+ document.querySelectorAll('.handFinger').forEach(f=>{
+  f.classList.remove('active');
+  f.style.transform='translate(0px,0px)';
+ });
+
+ const char=passage[position];
+ if(char===undefined)return;
+
+ $('nextKey').textContent=char===' '?'SPACE':char.toUpperCase();
+
+ if(keyElements[char])keyElements[char].classList.add('target');
+
+ const f=getFinger(char);
+ if(!f)return;
+
+ $('fingerGuide').textContent=f.name+' Finger';
+
+ const hand=$('finger-'+f.id);
+ if(hand)hand.classList.add('active');
+
+ const top='qwertyuiop[]';
+ const bottom='zxcvbnm,./';
+ const numbers='1234567890-=';
+ let dx=0,dy=0;
+ let instruction='Press the key from your home position.';
+
+ if(numbers.includes(char)){
+  dy=-32;
+  instruction='Stretch your finger upward to the number row.';
+ }else if(top.includes(char)){
+  dy=-20;
+  instruction='Move your finger UP to the top row.';
+ }else if(bottom.includes(char)){
+  dy=20;
+  instruction='Move your finger DOWN to the bottom row.';
+ }
+
+ if('rtfgvb'.includes(char)&&f.id==='LI'){
+  dx='tgb'.includes(char)?20:0;
+ }
+ if('yuhjnm'.includes(char)&&f.id==='RI'){
+  dx='yhn'.includes(char)?-20:0;
+ }
+
+ if(dx!==0){
+  instruction+=' Move slightly '+(dx>0?'RIGHT.':'LEFT.');
+ }
+
+ if(char===' '){
+  dy=8;
+  instruction='Press the spacebar with your thumb.';
+ }
+
+ if(hand)hand.style.transform=`translate(${dx}px,${dy}px)`;
+
+ $('direction').textContent=instruction;
+}
+
+function elapsed(){
+ return running?
+  Math.max(0.1,(Date.now()-started)/1000):0;
+}
+
+function currentWPM(seconds){
+ return Math.round((correct/5)/(Math.max(1,seconds)/60));
+}
+
+function updateStats(seconds=elapsed()){
+ $('wpm').textContent=correct?currentWPM(seconds):0;
+ $('accuracy').textContent=
+  (attempts?Math.round(correct/attempts*100):100)+'%';
+ $('mistakes').textContent=errors;
+ $('score').textContent=Math.max(0,correct*10-errors*5);
+ $('best').textContent=Math.max(0,...history.map(h=>h.wpm));
+}
+
+function beep(wrong){
+ if(!sound)return;
+ try{
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==='suspended')audio.resume();
+  const osc=audio.createOscillator();
+  const gain=audio.createGain();
+  osc.type='sine';
+  osc.frequency.value=wrong?180:650;
+  gain.gain.setValueAtTime(.035,audio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.08);
+  osc.connect(gain);
+  gain.connect(audio.destination);
+  osc.start();
+  osc.stop(audio.currentTime+.09);
+ }catch(e){}
+}
+
+function reset(){
+ clearInterval(interval);
+ running=false;
+ position=0;
+ correct=0;
+ errors=0;
+ attempts=0;
+ marks=[];
+ totalTime=Number($('duration').value);
+ passage=generatePassage();
+ $('timer').textContent=totalTime;
+ $('status').textContent='Press Start Practice to begin.';
+ $('startBtn').textContent='Start Practice';
+ $('level').disabled=false;
+ $('duration').disabled=false;
+ updateStats();
+ renderPassage();
+ updateGuide();
+}
+
+function start(){
+ reset();
+ running=true;
+ started=Date.now();
+ $('status').textContent='Practice running — keep your eyes on the screen.';
+ $('startBtn').textContent='Stop Practice';
+ $('level').disabled=true;
+ $('duration').disabled=true;
+ $('capture').focus();
+
+ interval=setInterval(()=>{
+  const seconds=elapsed();
+  const left=Math.max(0,Math.ceil(totalTime-seconds));
+  $('timer').textContent=left;
+  updateStats(seconds);
+  if(left<=0)finish();
+ },100);
+}
+
+function finish(){
+ if(!running)return;
+ const seconds=Math.min(totalTime,elapsed());
+ running=false;
+ clearInterval(interval);
+ updateStats(seconds);
+
+ const result={
+  date:new Date().toLocaleString(),
+  level:Number($('level').value)+1,
+  wpm:currentWPM(seconds),
+  accuracy:attempts?Math.round(correct/attempts*100):100,
+  score:Math.max(0,correct*10-errors*5)
+ };
+
+ if(attempts>0){
+  history.unshift(result);
+  history=history.slice(0,100);
+  try{
+   localStorage.setItem('typingHistory',JSON.stringify(history));
+  }catch(e){}
+ }
+
+ $('status').textContent=
+  `Session complete! ${result.wpm} WPM | ${result.accuracy}% Accuracy | Score: ${result.score}`;
+
+ $('startBtn').textContent='Start Practice';
+ $('level').disabled=false;
+ $('duration').disabled=false;
+ $('best').textContent=Math.max(0,...history.map(h=>h.wpm));
+ renderHistory();
+}
+
+function renderHistory(){
+ const container=$('history');
+ container.innerHTML='';
+
+ if(!history.length){
+  container.textContent='No practice sessions yet.';
+  return;
+ }
+
+ const table=document.createElement('table');
+ const header=table.insertRow();
+
+ ['Date','Level','WPM','Accuracy','Score'].forEach(value=>{
+  const th=document.createElement('th');
+  th.textContent=value;
+  header.appendChild(th);
+ });
+
+ history.slice(0,10).forEach(h=>{
+  const row=table.insertRow();
+  [h.date,h.level,h.wpm,h.accuracy+'%',h.score].forEach(value=>{
+   row.insertCell().textContent=value;
+  });
+ });
+
+ container.appendChild(table);
+}
+
+document.addEventListener('keydown',e=>{
+ if(!running)return;
+ if(e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.target.tagName==='SELECT'||e.target.tagName==='BUTTON')return;
+
+ if(e.key==='Escape'){
+  finish();
+  return;
+ }
+
+ if(e.key==='Backspace'){
+  e.preventDefault();
+  return;
+ }
+
+ if(e.key.length!==1)return;
+
+ e.preventDefault();
+
+ const typed=e.key;
+ const expected=passage[position];
+ const valid=typed===expected;
+ attempts++;
+
+ if(valid){
+  correct++;
+  marks[position]=true;
+  position++;
+ }else{
+  errors++;
+ }
+
+ const key=keyElements[typed.toLowerCase()];
+ if(key){
+  const cls=valid?'pressed':'wrong';
+  key.classList.add(cls);
+  setTimeout(()=>key.classList.remove(cls),180);
+ }
+
+ beep(!valid);
+
+ $('status').textContent=valid?
+  'Correct! Keep going.':
+  'Wrong key — try the highlighted key again.';
+
+ if(position>=passage.length){
+  finish();
+  return;
+ }
+
+ renderPassage();
+ updateGuide();
+ updateStats();
+});
+
+$('startBtn').onclick=()=>running?finish():start();
+$('resetBtn').onclick=()=>start();
+$('level').onchange=reset;
+$('duration').onchange=reset;
+
+$('soundBtn').onclick=()=>{
+ sound=!sound;
+ $('soundBtn').textContent='Sound: '+(sound?'ON':'OFF');
+};
+
+$('fullBtn').onclick=()=>{
+ if(document.fullscreenElement){
+  document.exitFullscreen();
+ }else{
+  document.documentElement.requestFullscreen?.();
+ }
+};
+
+$('clearBtn').onclick=()=>{
+ if(confirm('Delete all practice history?')){
+  history=[];
+  localStorage.removeItem('typingHistory');
+  renderHistory();
+  $('best').textContent=0;
+ }
+};
+
+makeKeyboard();
+drawHands();
+reset();
+renderHistory();
+</script>
+</body>
+</html>
