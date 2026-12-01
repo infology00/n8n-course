@@ -1,0 +1,678 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWSZ | Enterprise ERP & POS Solution</title>
+<style>
+:root{
+ --navy:#10264b;--blue:#2463eb;--light:#edf5ff;
+ --white:#fff;--muted:#64748b;--border:#dfe8f3;
+ --green:#07865e;--red:#dc3545;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--navy);background:#fff;line-height:1.65}
+button,input,select,textarea{font:inherit}
+button,a{ -webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.container{width:min(1240px,92%);margin:auto}
+nav{position:sticky;top:0;z-index:100;background:#fffffff5;backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:20px}
+.logo{font-weight:900;font-size:27px;letter-spacing:-1.8px}
+.logo span{color:var(--blue)}
+.nav-links{display:flex;gap:24px;font-size:13px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--blue);color:white;border:0;padding:12px 20px;border-radius:9px;font-size:13px;font-weight:650;transition:.2s}
+.btn:hover{background:#174cc5;transform:translateY(-1px)}
+.btn.secondary{background:#fff;color:var(--navy);border:1px solid var(--border)}
+.hero{padding:95px 0;background:radial-gradient(ellipse at 85% 30%,#dceaff,transparent 60%),#f7faff}
+.hero-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:55px;align-items:center}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--blue);text-transform:uppercase}
+h1{font-size:clamp(38px,5vw,67px);line-height:1.12;letter-spacing:-2.8px;margin:20px 0}
+h1 span{color:var(--blue)}
+h2{font-size:clamp(28px,3vw,42px);line-height:1.2;letter-spacing:-1.5px;margin:12px 0 20px}
+h3{line-height:1.3;margin:10px 0}
+p{color:var(--muted)}
+.hero p{font-size:17px;max-width:620px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.preview{background:#fff;border:1px solid var(--border);padding:24px;border-radius:18px;box-shadow:0 25px 65px #183c7720}
+.preview-head{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.live{color:var(--green);font-size:11px;background:#e8f8f0;padding:5px 9px;border-radius:20px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.metric{background:#fff;border:1px solid var(--border);padding:18px;border-radius:10px}
+.metric small{color:var(--muted);display:block;font-size:11px}
+.metric strong{font-size:23px;letter-spacing:-1px}
+.chart{height:150px;display:flex;gap:13px;align-items:flex-end;border-bottom:1px solid var(--border);padding:15px 8px 0}
+.bar{flex:1;background:linear-gradient(#6199ff,#2463eb);border-radius:5px 5px 0 0}
+.chart-labels{display:flex;justify-content:space-around;font-size:10px;color:var(--muted);margin-top:10px}
+.strip{border-bottom:1px solid var(--border);padding:26px 0}
+.strip-grid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:16px}
+.strip strong{display:block;font-size:24px}
+.strip small{color:var(--muted)}
+section{padding:85px 0;scroll-margin-top:80px}
+.section-intro{max-width:800px;margin-bottom:35px}
+.soft{background:#f5f9ff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{padding:25px;background:white;border:1px solid var(--border);border-radius:14px}
+.card p{font-size:14px;margin-bottom:0}
+.number{font-size:12px;color:var(--blue);font-weight:800;background:var(--light);display:inline-block;padding:7px 12px;border-radius:7px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:30px}
+.flow div{padding:20px 12px;background:#fff;border:1px solid var(--border);border-radius:10px;text-align:center;font-size:13px;font-weight:650}
+.flow small{display:block;font-weight:400;color:var(--muted)}
+.app{border:1px solid #cddbef;border-radius:16px;overflow:hidden;background:#f5f8fc;box-shadow:0 18px 50px #10264b12}
+.app-top{background:#fff;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;padding:15px 20px;gap:10px;flex-wrap:wrap}
+.app-top strong{font-size:14px}
+.app-body{display:grid;grid-template-columns:205px minmax(0,1fr);min-height:620px}
+.sidebar{background:var(--navy);padding:22px 12px;color:white}
+.sidebar small{display:block;color:#9fb6d9;font-size:10px;letter-spacing:1.3px;padding:10px}
+.sidebar button{display:block;width:100%;border:0;background:transparent;color:#c7d6ee;text-align:left;padding:12px;border-radius:7px;font-size:12px;margin:3px 0}
+.sidebar button:hover,.sidebar button.active{background:#ffffff1c;color:white}
+.workspace{padding:25px;min-width:0}
+.workspace h3{font-size:24px}
+.workspace p{font-size:13px}
+.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.panel{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}
+th{text-align:left;background:#f3f7fc;color:var(--muted);font-size:11px}
+td,th{padding:13px 10px;border-bottom:1px solid #edf1f7}
+.tag{font-size:10px;padding:5px 9px;background:#e9f3ff;color:#2457b3;border-radius:20px}
+.tag.green{background:#e6f7ee;color:var(--green)}
+.tag.red{background:#fff0f0;color:var(--red)}
+input,select,textarea{border:1px solid #d5e0ed;background:white;border-radius:7px;padding:10px;color:var(--navy);min-width:0;font-size:13px}
+.fields{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.fields>*{flex:1;min-width:120px}
+.pos-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:15px}
+.product{border:1px solid var(--border);padding:16px;border-radius:8px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.product small{display:block;color:var(--muted)}
+.mini{padding:7px 12px;font-size:11px}
+.danger{background:var(--red)}
+.total{font-size:25px;font-weight:800}
+.phone-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.phone-wrap{text-align:center}
+.phone{width:min(340px,100%);margin:24px auto;background:#10203c;padding:10px;border-radius:39px;box-shadow:0 20px 45px #142b5330}
+.screen{height:560px;border-radius:30px;overflow:hidden;background:#f2f6fc;text-align:left;display:flex;flex-direction:column}
+.statusbar{padding:10px 18px;background:#fff;font-size:11px;font-weight:700;display:flex;justify-content:space-between}
+.phone-header{padding:20px;background:#153b78;color:white}
+.phone-header p{color:#c7dcff;font-size:12px;margin:0}
+.phone-content{padding:14px;overflow:auto;flex:1}
+.notification{background:#fff;padding:13px;margin-bottom:10px;border-radius:10px;border:1px solid #e3ebf6}
+.notification strong{font-size:12px}
+.notification p{font-size:11px;margin:4px 0}
+.notification small{font-size:10px;color:var(--muted)}
+.phone-nav{display:flex;justify-content:space-around;padding:13px 5px;background:white;border-top:1px solid var(--border)}
+.phone-nav button{background:none;border:0;color:var(--blue);font-size:11px}
+.wa-header{background:#075e54;color:white;padding:16px;display:flex;gap:12px;align-items:center}
+.avatar{width:39px;height:39px;border-radius:50%;background:#ffffff30;display:grid;place-items:center;font-weight:800}
+.wa-header small{display:block;font-size:10px;color:#d3f3eb}
+.chat{background:#e8e4dc;flex:1;overflow:auto;padding:15px;display:flex;flex-direction:column;gap:12px}
+.bubble{max-width:90%;background:white;border-radius:0 9px 9px 9px;padding:10px 12px;font-size:12px;white-space:pre-wrap;align-self:flex-start}
+.bubble.out{background:#d9fdd3;align-self:flex-end;border-radius:9px 0 9px 9px}
+.bubble small{display:block;text-align:right;font-size:9px;color:#718078;margin-top:5px}
+.chat-input{display:flex;gap:7px;padding:10px;background:#f4f4f4}
+.chat-input input{width:100%;border-radius:25px}
+.chat-input button{border:0;border-radius:50%;background:#008069;color:white;min-width:38px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.phase{border-top:3px solid var(--blue);padding:22px;background:#fff;border-radius:0 0 10px 10px}
+.phase small{color:var(--blue);font-weight:700}
+.phase p{font-size:13px}
+.final{background:var(--navy);color:white;text-align:center}
+.final p{color:#b8cbe6;max-width:700px;margin:20px auto}
+footer{padding:25px 0;font-size:12px;color:var(--muted)}
+.toast{position:fixed;bottom:24px;right:24px;z-index:200;background:var(--navy);color:white;padding:15px 22px;border-radius:10px;box-shadow:0 10px 30px #0003;display:none;max-width:90%;font-size:13px}
+.note{font-size:12px;color:var(--muted);padding:15px;background:var(--light);border-radius:8px;margin-top:20px}
+@media(max-width:950px){
+ .hero-grid,.phone-layout{grid-template-columns:1fr}
+ .grid,.timeline{grid-template-columns:repeat(2,1fr)}
+ .nav-links{display:none}
+ .app-body{grid-template-columns:155px minmax(0,1fr)}
+ .pos-grid{grid-template-columns:1fr}
+ .metrics{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ section,.hero{padding:50px 0}
+ .grid,.timeline{grid-template-columns:1fr}
+ .flow{grid-template-columns:1fr 1fr}
+ .strip-grid{grid-template-columns:1fr 1fr}
+ .app-body{display:block}
+ .sidebar{display:flex;overflow:auto;padding:8px}
+ .sidebar small{display:none}
+ .sidebar button{width:auto;white-space:nowrap}
+ .workspace{padding:12px}
+ .metric{padding:12px}
+ .metric strong{font-size:19px}
+ .nav-inner{min-height:65px}
+}
+@media print{
+ nav,.actions,.toast,button{display:none!important}
+ section{padding:25px 0}
+ .app{box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="container nav-inner">
+<a class="logo" href="#">AWS<span>Z.</span></a>
+<div class="nav-links">
+<a href="#overview">Overview</a>
+<a href="#architecture">Architecture</a>
+<a href="#demo">ERP Experience</a>
+<a href="#mobile">Mobile & WhatsApp</a>
+<a href="#roadmap">Roadmap</a>
+</div>
+<a class="btn" href="#demo">Explore live demo</a>
+</div>
+</nav>
+
+<header class="hero">
+<div class="container hero-grid">
+<div>
+<div class="eyebrow">Enterprise solution proposal · Philippines</div>
+<h1>One business.<br>Every branch.<br><span>One intelligent system.</span></h1>
+<p>A purpose-built ERP and POS ecosystem that connects sales, inventory, finance, people and management into one secure operational platform.</p>
+<p>Designed around your actual business processes — not the limitations of an off-the-shelf product.</p>
+<div class="actions">
+<a class="btn" href="#demo">Experience the system →</a>
+<a class="btn secondary" href="#overview">Read project briefing</a>
+</div>
+</div>
+<div class="preview">
+<div class="preview-head">Executive overview <span class="live">Interactive concept</span></div>
+<p style="font-size:12px">Consolidated business intelligence</p>
+<div class="metrics">
+<div class="metric"><small>Total revenue</small><strong id="heroRevenue">₱0</strong></div>
+<div class="metric"><small>Branches</small><strong>03</strong></div>
+<div class="metric"><small>Stock units</small><strong id="heroStock">0</strong></div>
+</div>
+<div class="chart">
+<div class="bar" style="height:38%"></div>
+<div class="bar" style="height:56%"></div>
+<div class="bar" style="height:44%"></div>
+<div class="bar" style="height:70%"></div>
+<div class="bar" style="height:61%"></div>
+<div class="bar" style="height:86%"></div>
+<div class="bar" style="height:96%"></div>
+</div>
+<div class="chart-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+<p style="font-size:11px">Illustrative weekly performance visualization</p>
+</div>
+</div>
+</header>
+
+<div class="strip">
+<div class="container strip-grid">
+<div><strong>360°</strong><small>Operational visibility</small></div>
+<div><strong>01</strong><small>Centralized platform</small></div>
+<div><strong>24/7</strong><small>Automated alert capability</small></div>
+<div><strong>14 Days</strong><small>Target initial MVP delivery</small></div>
+</div>
+</div>
+
+<section id="overview">
+<div class="container">
+<div class="section-intro">
+<div class="eyebrow">01 / Executive briefing</div>
+<h2>Built around your business.<br>Engineered for your growth.</h2>
+<p>Our approach begins with understanding your existing documentation, compensation structures, purchasing procedures, branch operations and financial rules. We translate those requirements into a unified digital system with traceable workflows and clearly defined permissions.</p>
+<p>Rather than developing isolated modules, we establish a shared operational foundation where every authorized transaction updates the relevant records across the organization.</p>
+</div>
+<div class="grid">
+<div class="card"><span class="number">01</span><h3>Eliminate fragmented operations</h3><p>Replace disconnected spreadsheets, manual reports and duplicated records with a centralized source of operational information.</p></div>
+<div class="card"><span class="number">02</span><h3>Improve financial accountability</h3><p>Connect sales, product costs, expenses, payment movements and payroll with traceable financial records and approval controls.</p></div>
+<div class="card"><span class="number">03</span><h3>Manage every branch remotely</h3><p>Give authorized management access to branch performance, inventory levels, staff productivity and operational incidents.</p></div>
+<div class="card"><span class="number">04</span><h3>Automate repetitive work</h3><p>Reduce manual stock calculations, reorder checks, commission calculations and routine management reporting.</p></div>
+<div class="card"><span class="number">05</span><h3>Respond before problems escalate</h3><p>Receive mobile and WhatsApp alerts for suspicious transactions, low inventory, complaints and emergency situations.</p></div>
+<div class="card"><span class="number">06</span><h3>Scale without rebuilding</h3><p>Introduce additional branches, employees, permissions and business workflows through a modular architecture.</p></div>
+</div>
+</div>
+</section>
+
+<section class="soft" id="architecture">
+<div class="container">
+<div class="section-intro">
+<div class="eyebrow">02 / Development strategy</div>
+<h2>How we will build your system</h2>
+<p>A structured engineering process, starting with business rules and database design, followed by connected modules, validation, automation and controlled deployment.</p>
+</div>
+<div class="grid">
+<div class="card"><span class="number">Foundation</span><h3>Business rules & database</h3><p>Map your documentation into branch-specific data models, batch inventory, customer records, employee compensation rules and financial transaction structures.</p></div>
+<div class="card"><span class="number">Application</span><h3>Modular ERP architecture</h3><p>Proposed React interface, TypeScript backend, PostgreSQL database and secured APIs with server-side validation and transactional consistency.</p></div>
+<div class="card"><span class="number">Automation</span><h3>Intelligent event processing</h3><p>Background jobs and event-driven workflows for stock alerts, purchasing suggestions, approval requests, notifications and incident escalation.</p></div>
+</div>
+<h3 style="margin-top:35px">A connected transaction lifecycle</h3>
+<div class="flow">
+<div>01 · POS<small>Sale recorded</small></div>
+<div>02 · Inventory<small>Stock deducted</small></div>
+<div>03 · Finance<small>Revenue & cost posted</small></div>
+<div>04 · Dashboard<small>KPIs refreshed</small></div>
+<div>05 · Notifications<small>Management alerted</small></div>
+</div>
+</div>
+</section>
+
+<section id="demo">
+<div class="container">
+<div class="section-intro">
+<div class="eyebrow">03 / Interactive product experience</div>
+<h2>Experience your future workspace</h2>
+<p>Explore the proposed management interface. Complete a sale, transfer stock, create a purchase order or report an incident. The demonstration updates related records and generates simulated mobile alerts.</p>
+</div>
+
+<div class="app">
+<div class="app-top">
+<strong>AWSZ / Enterprise Workspace</strong>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+<select id="branch" onchange="changeBranch()">
+<option>Davao Central</option>
+<option>Matina</option>
+<option>Lanang</option>
+</select>
+<span class="tag green">Demo administrator</span>
+<button class="btn secondary mini" onclick="resetDemo()">Reset demo</button>
+</div>
+</div>
+<div class="app-body">
+<aside class="sidebar" id="sidebar">
+<small>MANAGEMENT SUITE</small>
+</aside>
+<main class="workspace" id="workspace"></main>
+</div>
+</div>
+<div class="note">Interactive prototype: all records are fictional and stored locally in your browser. Production authentication, payment processing, database synchronization and external messaging integrations require backend implementation.</div>
+</div>
+</section>
+
+<section class="soft" id="mobile">
+<div class="container">
+<div class="section-intro">
+<div class="eyebrow">04 / Connected management</div>
+<h2>Your business, always within reach.</h2>
+<p>Management does not need to remain at a desktop. The proposed mobile experience provides operational summaries, actionable notifications and incident visibility. WhatsApp extends critical alerts into a familiar communication channel.</p>
+</div>
+<div class="phone-layout">
+<div class="phone-wrap">
+<h3>Management mobile application</h3>
+<p>Interactive notification center</p>
+<div class="phone">
+<div class="screen">
+<div class="statusbar"><span>9:41</span><span>5G ▰</span></div>
+<div class="phone-header">
+<small>ENTERPRISE MOBILE</small>
+<h3 style="margin:5px 0">Management Center</h3>
+<p>Connected to your business</p>
+</div>
+<div class="phone-content" id="mobileContent"></div>
+<div class="phone-nav">
+<button onclick="mobileView('home')">Overview</button>
+<button onclick="mobileView('alerts')">Alerts</button>
+<button onclick="mobileView('incidents')">Incidents</button>
+</div>
+</div>
+</div>
+<button class="btn secondary" onclick="testAlert()">Generate test notification</button>
+</div>
+<div class="phone-wrap">
+<h3>WhatsApp business automation</h3>
+<p>Interactive conversation simulator</p>
+<div class="phone">
+<div class="screen">
+<div class="statusbar"><span>9:41</span><span>5G ▰</span></div>
+<div class="wa-header">
+<div class="avatar">E</div>
+<div><strong>Enterprise Assistant</strong><small>Business automation · Simulation</small></div>
+</div>
+<div class="chat" id="chat"></div>
+<div class="chat-input">
+<input id="message" placeholder="Type STATUS or HELP" onkeydown="if(event.key==='Enter')sendMessage()">
+<button onclick="sendMessage()" aria-label="Send">➤</button>
+</div>
+</div>
+</div>
+<div class="actions" style="justify-content:center;margin-top:0">
+<button class="btn secondary mini" onclick="quickMessage('STATUS')">Status</button>
+<button class="btn secondary mini" onclick="quickMessage('STOCK')">Stock</button>
+<button class="btn secondary mini" onclick="quickMessage('HELP')">Help</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="security">
+<div class="container">
+<div class="section-intro">
+<div class="eyebrow">05 / Operational protection</div>
+<h2>Control, accountability and business continuity.</h2>
+<p>Security and exception handling will be designed into the system rather than added as an afterthought.</p>
+</div>
+<div class="grid">
+<div class="card"><h3>Role-based access</h3><p>Separate permissions for owners, managers, cashiers, HR, purchasing and finance personnel, enforced on the server.</p></div>
+<div class="card"><h3>Approval workflows</h3><p>Configurable authorization for refunds, voids, stock adjustments, expenses, transfers and payroll changes.</p></div>
+<div class="card"><h3>Audit & accountability</h3><p>Record who performed an action, when it occurred, affected records and the reason for sensitive changes.</p></div>
+<div class="card"><h3>Complaint resolution</h3><p>Centralized ticket registration, ownership, priority, status, escalation and resolution history.</p></div>
+<div class="card"><h3>Emergency response</h3><p>Priority incident reporting and configurable escalation to authorized management contacts. Not a substitute for emergency services.</p></div>
+<div class="card"><h3>Data protection</h3><p>Encrypted connections, secure credentials, backup procedures, recovery testing and controlled access to sensitive information.</p></div>
+</div>
+</div>
+</section>
+
+<section class="soft" id="roadmap">
+<div class="container">
+<div class="section-intro">
+<div class="eyebrow">06 / Implementation roadmap</div>
+<h2>14 days. A structured delivery approach.</h2>
+<p>Targeted initial MVP implementation, with daily progress visibility and clearly defined review checkpoints.</p>
+</div>
+<div class="timeline">
+<div class="phase"><small>DAYS 01–03</small><h3>Discovery & foundation</h3><p>Documentation review, workflow mapping, database design, branch structure and access model.</p></div>
+<div class="phase"><small>DAYS 04–07</small><h3>Core operations</h3><p>POS, inventory batches, branch transfers, purchasing, transaction history and core financial records.</p></div>
+<div class="phase"><small>DAYS 08–11</small><h3>Management & automation</h3><p>Payroll rules, attendance, dashboard, complaints, approvals and notification integration.</p></div>
+<div class="phase"><small>DAYS 12–14</small><h3>Validation & MVP delivery</h3><p>Integration tests, workflow demonstrations, initial user acceptance testing, documentation and staging handover.</p></div>
+</div>
+<div class="note">The 14-day target assumes agreed MVP scope, complete business documentation, timely feedback and available integration credentials. Complex accounting, payroll compliance, payment certification and production rollout may require additional validation and implementation time.</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="section-intro">
+<div class="eyebrow">07 / Delivery & ownership</div>
+<h2>Your software. Your business. Your control.</h2>
+</div>
+<div class="grid">
+<div class="card"><h3>Complete source code</h3><p>Organized application source, database migrations and agreed deployment configuration.</p></div>
+<div class="card"><h3>Professional documentation</h3><p>System architecture, API documentation, administrator guides and operational workflows.</p></div>
+<div class="card"><h3>Deployment & support</h3><p>Controlled deployment, user onboarding, technical handover and agreed post-launch support arrangements.</p></div>
+</div>
+</div>
+</section>
+
+<section class="final">
+<div class="container">
+<div class="eyebrow" style="color:#8fbaff">Automation with Sajjad Zaidi</div>
+<h2>Let's build the operational backbone<br>of your business.</h2>
+<p>A centralized platform designed to improve visibility, reduce manual work and give your management team greater control over every branch.</p>
+<div class="actions" style="justify-content:center">
+<a class="btn" href="https://automationwithsajjadzaidi.com" target="_blank" rel="noopener">Visit AWSZ website →</a>
+<button class="btn secondary" onclick="window.print()">Print project briefing</button>
+</div>
+</div>
+</section>
+
+<footer><div class="container">© AWSZ · Enterprise Software Development · Confidential project concept</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const branches=['Davao Central','Matina','Lanang'];
+const money=n=>'₱'+Number(n).toLocaleString('en-PH',{maximumFractionDigits:2});
+const time=()=>new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+const date=()=>new Date().toLocaleDateString('en-PH');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const el=id=>document.getElementById(id);
+const seed=()=>({
+ products:[
+ {id:1,name:'Premium Care Kit',price:850,cost:420,stock:[45,30,25],batch:'BT-001'},
+ {id:2,name:'Essential Product',price:450,cost:210,stock:[25,18,15],batch:'BT-002'},
+ {id:3,name:'Daily Care Pack',price:650,cost:310,stock:[8,12,20],batch:'BT-003'},
+ {id:4,name:'Professional Service',price:1200,cost:300,stock:null,batch:'Service'}
+ ],
+ sales:[
+ {id:'TX-1001',branch:0,total:8500,cost:4200,method:'Cash',customer:'Walk-in',date:date()},
+ {id:'TX-1002',branch:1,total:12400,cost:6100,method:'Card',customer:'Regular customer',date:date()},
+ {id:'TX-1003',branch:2,total:9600,cost:4500,method:'Cash',customer:'Walk-in',date:date()}
+ ],
+ expenses:[{name:'Branch utilities',amount:2500,branch:0}],
+ employees:[
+ {name:'Maria Santos',branch:0,rate:750,days:10,commission:1200,benefits:500},
+ {name:'John Reyes',branch:1,rate:700,days:9,commission:850,benefits:400},
+ {name:'Angela Cruz',branch:2,rate:800,days:10,commission:1500,benefits:500}
+ ],
+ orders:[],tickets:[],audit:[],alerts:[],
+ chat:[{text:'Welcome to your Enterprise Assistant.\n\nType STATUS for your business summary, STOCK for inventory alerts, or HELP for available commands.',out:false,time:time()}],
+ role:'Administrator'
+});
+let state;
+try{state=JSON.parse(localStorage.getItem('awszERP2026'))||seed()}catch(e){state=seed()}
+let active='Dashboard',cart={},mobileTab='home',branch=0;
+const modules=['Dashboard','Point of Sale','Inventory','Finance','Payroll & Attendance','Purchasing','Complaints','Emergency Center','Audit & Security'];
+const symbols=['▦','▤','▧','₱','♙','▣','◎','!','◇'];
+function save(){try{localStorage.setItem('awszERP2026',JSON.stringify(state))}catch(e){}}
+function sum(arr,key){return arr.reduce((a,b)=>a+Number(b[key]||0),0)}
+function revenue(){return sum(state.sales,'total')}
+function stock(){return state.products.reduce((a,p)=>a+(p.stock?p.stock.reduce((x,y)=>x+y,0):0),0)}
+function payroll(e){return e.rate*e.days+e.commission+e.benefits}
+function notify(title,detail,wa=true){
+ state.alerts.unshift({title,detail,time:time(),read:false});
+ if(wa)state.chat.push({text:title+'\n'+detail,out:false,time:time()});
+ save();refreshPhones();toast(title);
+}
+function audit(action,detail){
+ state.audit.unshift({action,detail,user:state.role,time:new Date().toLocaleString()});
+ save();
+}
+function toast(text){
+ el('toast').textContent=text;el('toast').style.display='block';
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el('toast').style.display='none',3200);
+}
+function metric(label,value){return `<div class="metric"><small>${label}</small><strong>${value}</strong></div>`}
+function tag(text,color=''){return `<span class="tag ${color}">${esc(text)}</span>`}
+function table(headers,rows){
+ return `<div class="panel"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${headers.length}">No records yet.</td></tr>`}</tbody></table></div>`;
+}
+function heading(title,desc){return `<div class="toolbar"><div><h3 style="margin:0">${title}</h3><p style="margin:5px 0">${desc}</p></div>${tag(branches[branch])}</div>`}
+function changeBranch(){branch=Number(el('branch').selectedIndex);cart={};render()}
+function navigate(name){active=name;render()}
+function render(){
+ el('sidebar').innerHTML='<small>MANAGEMENT SUITE</small>'+modules.map((m,i)=>`<button class="${active===m?'active':''}" onclick="navigate('${m}')">${symbols[i]} &nbsp; ${m}</button>`).join('');
+ el('heroRevenue').textContent=money(revenue());
+ el('heroStock').textContent=stock();
+ const views={'Dashboard':dashboard,'Point of Sale':pos,'Inventory':inventory,'Finance':finance,'Payroll & Attendance':hr,'Purchasing':purchasing,'Complaints':()=>tickets(false),'Emergency Center':()=>tickets(true),'Audit & Security':security};
+ el('workspace').innerHTML=views[active]();
+ refreshPhones();save();
+}
+function dashboard(){
+ const gross=revenue()-sum(state.sales,'cost');
+ return heading('Executive Dashboard','Consolidated operational performance across all branches.')+
+ `<div class="metrics">${metric('Total revenue',money(revenue()))}${metric('Gross profit',money(gross))}${metric('Open incidents',state.tickets.filter(t=>t.status!=='Resolved').length)}</div>`+
+ `<div class="panel"><h3 style="font-size:16px">Branch performance</h3>${branches.map((b,i)=>{
+ let v=sum(state.sales.filter(s=>s.branch===i),'total');
+ return `<div style="margin:18px 0"><div style="display:flex;justify-content:space-between;font-size:12px"><strong>${b}</strong><span>${money(v)}</span></div><div style="height:9px;background:#edf2f8;border-radius:10px;margin-top:7px"><div style="width:${revenue()?v/revenue()*100:0}%;height:100%;background:#2463eb;border-radius:10px"></div></div><small style="color:#64748b">Illustrative sales quota: ${Math.round(v/20000*100)}%</small></div>`
+ }).join('')}</div><h3 style="font-size:16px">Recent transactions</h3>`+
+ table(['Reference','Branch','Payment','Amount'],state.sales.slice().reverse().slice(0,6).map(s=>[esc(s.id),branches[s.branch],esc(s.method),money(s.total)]));
+}
+function pos(){
+ let items=Object.entries(cart).map(([id,q])=>({p:state.products.find(p=>p.id==id),q}));
+ let total=items.reduce((a,x)=>a+x.p.price*x.q,0);
+ return heading('Point of Sale','Process a simulated sale and update related modules.')+
+ `<div class="pos-grid"><div class="panel"><strong>Products & services</strong>${state.products.map(p=>`<div class="product"><div><strong>${esc(p.name)}</strong><small>${money(p.price)} · ${p.stock?p.stock[branch]+' available':'Service'}</small></div><button class="btn mini" onclick="addCart(${p.id})">+ Add</button></div>`).join('')}</div>
+ <div class="panel"><strong>Current transaction</strong>${items.map(({p,q})=>`<div class="product"><div>${esc(p.name)}<small>${q} × ${money(p.price)}</small></div><button class="btn secondary mini" onclick="removeCart(${p.id})">−</button></div>`).join('')||'<p>Your cart is empty.</p>'}
+ <p>Total payable</p><div class="total">${money(total)}</div>
+ <input id="customer" placeholder="Customer name" style="width:100%;margin:10px 0">
+ <select id="payment" style="width:100%"><option>Cash</option><option>Card</option><option>GCash</option></select>
+ <button class="btn" style="width:100%;margin-top:12px" onclick="checkout()">Complete demo sale</button></div></div>`+
+ `<h3 style="font-size:16px">Transaction history</h3>`+
+ table(['Reference','Customer','Payment','Total'],state.sales.filter(s=>s.branch===branch).slice().reverse().map(s=>[esc(s.id),esc(s.customer),esc(s.method),money(s.total)]));
+}
+function addCart(id){
+ const p=state.products.find(p=>p.id===id);
+ if(p.stock&&(cart[id]||0)>=p.stock[branch])return toast('Insufficient stock');
+ cart[id]=(cart[id]||0)+1;render();
+}
+function removeCart(id){if(--cart[id]<=0)delete cart[id];render()}
+function checkout(){
+ if(!Object.keys(cart).length)return toast('Add a product or service first');
+ if(state.role==='Viewer')return toast('Viewer cannot process transactions');
+ let total=0,cost=0;
+ for(const [id,q] of Object.entries(cart)){
+ const p=state.products.find(p=>p.id==id);
+ if(p.stock&&p.stock[branch]<q)return toast('Stock validation failed');
+ }
+ const customer=el('customer').value.trim()||'Walk-in';
+ const method=el('payment').value;
+ let low=[];
+ for(const [id,q] of Object.entries(cart)){
+ const p=state.products.find(p=>p.id==id);
+ total+=p.price*q;cost+=p.cost*q;
+ if(p.stock){p.stock[branch]-=q;if(p.stock[branch]<10)low.push(p.name)}
+ }
+ const id='TX-'+uid().toUpperCase();
+ state.sales.push({id,branch,total,cost,customer,method,date:date()});
+ cart={};audit('Sale completed',id+' · '+money(total));
+ notify('Sale completed',branches[branch]+'\nAmount: '+money(total)+'\nPayment: '+method);
+ if(low.length)notify('Low inventory warning',low.join(', ')+' · '+branches[branch]);
+ render();
+}
+function inventory(){
+ return heading('Inventory Management','Batch records, stock valuation and branch transfers.')+
+ table(['Product','Batch','Davao','Matina','Lanang','Unit cost','Status'],state.products.filter(p=>p.stock).map(p=>[esc(p.name),p.batch,...p.stock,money(p.cost),p.stock[branch]<10?tag('Low stock','red'):tag('Available','green')]))+
+ `<div class="panel"><h3 style="font-size:16px">Transfer stock between branches</h3><div class="fields">
+ <select id="transferProduct">${productOptions()}</select>
+ <select id="destination">${branches.map((b,i)=>i!==branch?`<option value="${i}">${b}</option>`:'').join('')}</select>
+ <input id="transferQty" type="number" min="1" placeholder="Quantity">
+ <button class="btn" onclick="transfer()">Transfer stock</button></div></div>`;
+}
+function productOptions(){return state.products.filter(p=>p.stock).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}
+function transfer(){
+ if(state.role!=='Administrator')return toast('Administrator approval required');
+ const p=state.products.find(p=>p.id==el('transferProduct').value);
+ const q=Number(el('transferQty').value),to=Number(el('destination').value);
+ if(!Number.isInteger(q)||q<=0||q>p.stock[branch])return toast('Enter a valid available quantity');
+ p.stock[branch]-=q;p.stock[to]+=q;
+ audit('Stock transfer',p.name+' × '+q);
+ notify('Branch stock transfer',p.name+' × '+q+'\n'+branches[branch]+' → '+branches[to]);render();
+}
+function finance(){
+ const rev=revenue(),cost=sum(state.sales,'cost'),exp=sum(state.expenses,'amount'),pay=state.employees.reduce((a,e)=>a+payroll(e),0);
+ return heading('Finance Management','Revenue, costs, expenses and estimated operating results.')+
+ `<div class="metrics">${metric('Revenue',money(rev))}${metric('Cost of sales',money(cost))}${metric('Operating estimate',money(rev-cost-exp-pay))}</div>
+ <div class="panel"><h3 style="font-size:16px">Record an expense</h3><div class="fields"><input id="expenseName" placeholder="Expense description"><input id="expenseAmount" type="number" min="1" placeholder="Amount"><button class="btn" onclick="expense()">Record expense</button></div></div>`+
+ table(['Expense','Branch','Amount'],state.expenses.map(e=>[esc(e.name),branches[e.branch],money(e.amount)]))+
+ `<div class="panel"><strong>Financial breakdown</strong><p>Gross profit: ${money(rev-cost)}<br>Recorded expenses: ${money(exp)}<br>Estimated payroll: ${money(pay)}</p><small>Illustrative calculation, not a statutory accounting statement.</small></div>`;
+}
+function expense(){
+ if(state.role!=='Administrator')return toast('Administrator permission required');
+ const name=el('expenseName').value.trim(),amount=Number(el('expenseAmount').value);
+ if(!name||!Number.isFinite(amount)||amount<=0)return toast('Enter valid expense details');
+ state.expenses.push({name,amount,branch});
+ audit('Expense recorded',name+' · '+money(amount));notify('Expense recorded',name+' · '+money(amount));render();
+}
+function hr(){
+ return heading('Payroll & Attendance','Attendance, compensation, commissions and benefits.')+
+ table(['Employee','Branch','Daily rate','Days','Commission','Benefits','Gross pay','Action'],state.employees.map((e,i)=>[esc(e.name),branches[e.branch],money(e.rate),e.days,money(e.commission),money(e.benefits),money(payroll(e)),`<button class="btn mini" onclick="editEmployee(${i})">Edit</button>`]))+
+ `<div class="panel" id="employeeEditor"><strong>Payroll summary</strong><p>Total estimated gross payroll: ${money(state.employees.reduce((a,e)=>a+payroll(e),0))}</p><small>Tax, statutory deductions and overtime rules will be configured from approved requirements.</small></div>`;
+}
+function editEmployee(i){
+ if(state.role!=='Administrator')return toast('Administrator permission required');
+ const e=state.employees[i];
+ el('employeeEditor').innerHTML=`<h3 style="font-size:16px">${esc(e.name)}</h3><div class="fields">
+ <label>Daily rate<input id="rate" type="number" value="${e.rate}" style="width:100%"></label>
+ <label>Attendance days<input id="days" type="number" value="${e.days}" style="width:100%"></label>
+ <label>Commission<input id="commission" type="number" value="${e.commission}" style="width:100%"></label>
+ <label>Benefits<input id="benefits" type="number" value="${e.benefits}" style="width:100%"></label>
+ </div><button class="btn" onclick="saveEmployee(${i})">Save compensation</button>`;
+}
+function saveEmployee(i){
+ const values=['rate','days','commission','benefits'].map(k=>Number(el(k).value));
+ if(values.some(v=>!Number.isFinite(v)||v<0)||!Number.isInteger(values[1])||values[1]>31)return toast('Invalid compensation values');
+ ['rate','days','commission','benefits'].forEach((k,j)=>state.employees[i][k]=values[j]);
+ audit('Payroll updated',state.employees[i].name);
+ notify('Payroll record updated','Authorized compensation change recorded.');render();
+}
+function purchasing(){
+ return heading('Purchasing & Suppliers','Stock replenishment and purchase order management.')+
+ `<div class="panel"><strong>Reorder suggestions</strong><p>${state.products.filter(p=>p.stock&&p.stock[branch]<10).map(p=>esc(p.name)+' — '+p.stock[branch]+' remaining').join('<br>')||'All products above the demo reorder threshold.'}</p></div>
+ <div class="panel"><h3 style="font-size:16px">Create purchase order</h3><div class="fields"><input id="supplier" placeholder="Supplier name"><select id="poProduct">${productOptions()}</select><input id="poQty" type="number" min="1" placeholder="Quantity"><button class="btn" onclick="createPO()">Create order</button></div></div>`+
+ table(['Reference','Supplier','Product','Qty','Status','Action'],state.orders.map((o,i)=>[o.id,esc(o.supplier),esc(state.products.find(p=>p.id===o.product).name),o.qty,tag(o.status,o.status==='Received'?'green':''),o.status==='Pending'?`<button class="btn mini" onclick="receivePO(${i})">Receive stock</button>`:'Completed']));
+}
+function createPO(){
+ if(state.role!=='Administrator')return toast('Administrator permission required');
+ const supplier=el('supplier').value.trim(),qty=Number(el('poQty').value),product=Number(el('poProduct').value);
+ if(!supplier||!Number.isInteger(qty)||qty<=0)return toast('Enter valid purchase order details');
+ const id='PO-'+uid().toUpperCase();
+ state.orders.push({id,supplier,qty,product,branch,status:'Pending'});
+ audit('Purchase order created',id);notify('New purchase order',id+' · '+qty+' units');render();
+}
+function receivePO(i){
+ if(state.role!=='Administrator')return toast('Administrator permission required');
+ const o=state.orders[i];if(o.status!=='Pending')return;
+ state.products.find(p=>p.id===o.product).stock[o.branch]+=o.qty;
+ o.status='Received';
+ audit('Stock received',o.id);
+ notify('Inventory replenished',o.id+' · '+o.qty+' units received');render();
+}
+function tickets(emergency){
+ return heading(emergency?'Emergency & Exception Center':'Complaint Management',emergency?'Report critical operational issues and suspicious transactions.':'Register, assign and track customer complaints.')+
+ `<div class="panel"><h3 style="font-size:16px">${emergency?'Report an incident':'Create complaint'}</h3>
+ <div class="fields"><input id="ticketTitle" placeholder="Subject"><select id="ticketType">${(emergency?['Invalid transaction','Security concern','Operational emergency','System failure']:['Customer complaint','Service issue','Product issue','Refund request']).map(t=>`<option>${t}</option>`).join('')}</select><select id="priority"><option>Normal</option><option>High</option><option>Critical</option></select></div>
+ <textarea id="ticketDetails" placeholder="Describe the situation" style="width:100%;min-height:80px"></textarea>
+ <button class="btn ${emergency?'danger':''}" onclick="createTicket(${emergency})">${emergency?'Report & notify management':'Create complaint'}</button></div>`+
+ table(['Reference','Subject','Branch','Priority','Status','Action'],state.tickets.filter(t=>t.emergency===emergency).map(t=>[t.id,esc(t.title),branches[t.branch],tag(t.priority,t.priority==='Critical'?'red':''),tag(t.status,t.status==='Resolved'?'green':''),t.status==='Resolved'?'Closed':`<button class="btn mini" onclick="advanceTicket('${t.id}')">${t.status==='Open'?'Assign':'Resolve'}</button>`]));
+}
+function createTicket(emergency){
+ if(state.role==='Viewer')return toast('Viewer cannot create incidents');
+ const title=el('ticketTitle').value.trim(),detail=el('ticketDetails').value.trim();
+ if(!title||!detail)return toast('Enter subject and description');
+ const t={id:'INC-'+uid(),title,detail,type:el('ticketType').value,priority:el('priority').value,branch,emergency,status:'Open'};
+ state.tickets.unshift(t);
+ audit('Incident reported',t.id);
+ notify(emergency?'Emergency / exception reported':'New customer complaint',t.id+'\n'+title+'\nPriority: '+t.priority+'\nBranch: '+branches[branch]);render();
+}
+function advanceTicket(id){
+ if(state.role!=='Administrator')return toast('Administrator permission required');
+ const t=state.tickets.find(t=>t.id===id);
+ t.status=t.status==='Open'?'Assigned':'Resolved';
+ audit('Incident '+t.status,id);notify('Incident '+t.status,t.title+' · '+id);render();
+}
+function security(){
+ return heading('Audit & Security','Demonstration of role restrictions and transaction accountability.')+
+ `<div class="panel"><strong>Switch demonstration role</strong><div class="fields"><select id="roleSelect">${['Administrator','Cashier','Viewer'].map(r=>`<option ${r===state.role?'selected':''}>${r}</option>`).join('')}</select><button class="btn" onclick="changeRole()">Apply role</button></div><p>Administrator: management actions. Cashier: sales and incident reporting. Viewer: read-only business records. These are simulated client-side restrictions.</p></div>`+
+ table(['Action','Details','Role','Timestamp'],state.audit.map(a=>[esc(a.action),esc(a.detail),esc(a.user),esc(a.time)]));
+}
+function changeRole(){
+ state.role=el('roleSelect').value;
+ audit('Demo role switched',state.role);render();toast('Role changed');
+}
+function mobileView(tab){mobileTab=tab;refreshPhones()}
+function refreshPhones(){
+ if(!el('mobileContent'))return;
+ let html='';
+ if(mobileTab==='home'){
+ html=`<div class="notification"><small>Consolidated revenue</small><h2 style="font-size:28px;margin:5px 0">${money(revenue())}</h2><p>Across all branches</p></div><div class="notification"><strong>Business overview</strong><p>3 branches · ${stock()} stock units</p><p>${state.tickets.filter(t=>t.status!=='Resolved').length} open incidents</p></div><h3 style="font-size:14px">Latest activity</h3>`;
+ }
+ if(mobileTab==='incidents'){
+ html=state.tickets.map(t=>`<div class="notification"><strong>${esc(t.title)}</strong><p>${esc(t.priority)} · ${esc(t.status)}</p><small>${branches[t.branch]}</small></div>`).join('')||'<p>No incidents reported.</p>';
+ }else{
+ html+=state.alerts.slice(0,mobileTab==='home'?3:50).map(a=>`<div class="notification"><strong>${esc(a.title)}</strong><p style="white-space:pre-line">${esc(a.detail)}</p><small>${esc(a.time)}</small></div>`).join('')||'<div class="notification"><strong>All caught up</strong><p>Complete a sale or report an incident to receive a notification.</p></div>';
+ }
+ el('mobileContent').innerHTML=html;
+ el('chat').innerHTML=state.chat.map(m=>`<div class="bubble ${m.out?'out':''}">${esc(m.text)}<small>${esc(m.time)} ${m.out?'✓✓':''}</small></div>`).join('');
+ el('chat').scrollTop=el('chat').scrollHeight;
+}
+function testAlert(){notify('Management test alert','Your enterprise notification channel is ready for demonstration.')}
+function quickMessage(text){el('message').value=text;sendMessage()}
+function sendMessage(){
+ const text=el('message').value.trim();if(!text)return;
+ state.chat.push({text,out:true,time:time()});
+ el('message').value='';
+ let response;
+ switch(text.toUpperCase()){
+ case 'STATUS':response='Business summary\nRevenue: '+money(revenue())+'\nBranches: 3\nStock units: '+stock()+'\nOpen incidents: '+state.tickets.filter(t=>t.status!=='Resolved').length;break;
+ case 'STOCK':response='Inventory report\n'+state.products.filter(p=>p.stock).map(p=>p.name+': '+p.stock.reduce((a,b)=>a+b,0)+' units').join('\n');break;
+ case 'INCIDENTS':response='Open incidents: '+state.tickets.filter(t=>t.status!=='Resolved').length;break;
+ default:response='Available commands:\nSTATUS — Business summary\nSTOCK — Inventory report\nINCIDENTS — Open incidents\nHELP — Available commands';
+ }
+ state.chat.push({text:response,out:false,time:time()});save();refreshPhones();
+}
+function resetDemo(){
+ if(!confirm('Reset all demonstration records?'))return;
+ state=seed();cart={};branch=0;el('branch').selectedIndex=0;active='Dashboard';render();toast('Demo reset');
+}
+render();
+</script>
+</body>
+</html>
